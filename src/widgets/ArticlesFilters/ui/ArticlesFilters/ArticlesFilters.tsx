@@ -31,6 +31,7 @@ export const ArticlesFilters = (props: ArticlesFiltersProps) => {
             <VStack gap="32">
                 <Input
                     value={search}
+                    size="s"
                     placeholder="Поиск"
                     onChange={onChangeSearch}
                     addonLeft={<Icon Svg={SearchIcon} />}

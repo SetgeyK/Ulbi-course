@@ -1,16 +1,20 @@
-import { Country, CountrySelect } from '@/entities/Country';
-import { Currency, CurrencySelect } from '@/entities/Currency';
-import { classNames, Mods } from '@/shared/lib/classNames/classNames';
-import { Avatar } from '@/shared/ui/deprecated/Avatar';
-import { Input } from '@/shared/ui/deprecated/Input';
-import { Loader } from '@/shared/ui/deprecated/Loader';
-import { HStack, VStack } from '@/shared/ui/redesigned/Stack';
-import { Text, TextAlign, TextTheme } from '@/shared/ui/deprecated/Text';
+import { Country } from '@/entities/Country';
+import { Currency } from '@/entities/Currency';
+import { ToggleFeatures } from '@/shared/lib/features';
 
-import cls from './ProfileCard.module.scss';
 import { Profile } from '../../model/types/profile';
+import {
+    ProfileCardDeprecated,
+    ProfileCardDeprecatedError,
+    ProfileCardDeprecatedLoader,
+} from '../ProfileCardDeprecated/ProfileCardDeprecated';
+import {
+    ProfileCardRedesigned,
+    ProfileCardRedesignedError,
+    ProfileCardRedesignedSkeleton,
+} from '../ProfileCardRedesigned/ ProfileCardRedesigned';
 
-interface ProfileCardProps {
+export interface ProfileCardProps {
     className?: string;
     data?: Profile;
     error?: string;
@@ -27,105 +31,33 @@ interface ProfileCardProps {
 }
 
 export const ProfileCard = (props: ProfileCardProps) => {
-    const {
-        className,
-        data,
-        error,
-        isLoading,
-        readonly,
-        onChangeFirstname,
-        onChangeLastname,
-        onChangeAge,
-        onChangeCity,
-        onChangeAvatar,
-        onChangeUsername,
-        onChangeCurrency,
-        onChangeCountry,
-    } = props;
+    const { error, isLoading } = props;
 
     if (isLoading) {
         return (
-            <HStack justify="center" max className={classNames(cls.profileCard, {}, [className, cls.loading])}>
-                <Loader />
-            </HStack>
+            <ToggleFeatures
+                feature={'isAppRedesigned'}
+                off={<ProfileCardDeprecatedLoader />}
+                on={<ProfileCardRedesignedSkeleton />}
+            />
         );
     }
 
     if (error) {
         return (
-            <HStack max justify="center" className={classNames(cls.profileCard, {}, [className, cls.error])}>
-                <Text
-                    theme={TextTheme.ERROR}
-                    title="Произошла ошибка при загрузке профиля"
-                    text="Попробуйте обновить страницу"
-                    align={TextAlign.CENTER}
-                />
-            </HStack>
+            <ToggleFeatures
+                feature={'isAppRedesigned'}
+                off={<ProfileCardDeprecatedError />}
+                on={<ProfileCardRedesignedError />}
+            />
         );
     }
 
-    const mods: Mods = {
-        [cls.editing]: !readonly,
-    };
-
     return (
-        <VStack gap="8" max className={classNames(cls.profileCard, mods, [className])}>
-            {data?.avatar && (
-                <HStack justify="center" max className={cls.avatarWrapper}>
-                    <Avatar src={data?.avatar} />
-                </HStack>
-            )}
-            <Input
-                value={data?.first}
-                placeholder="Ваше имя"
-                className={cls.input}
-                onChange={onChangeFirstname}
-                readonly={readonly}
-                data-testid={'ProfileCard.firstname'}
-            />
-            <Input
-                value={data?.lastname}
-                placeholder="Ваша фамилия"
-                className={cls.input}
-                onChange={onChangeLastname}
-                readonly={readonly}
-                data-testid={'ProfileCard.lastname'}
-            />
-            <Input
-                value={data?.age}
-                placeholder="Ваш возраст"
-                className={cls.input}
-                onChange={onChangeAge}
-                readonly={readonly}
-            />
-            <Input
-                value={data?.username}
-                placeholder="Имя пользователя"
-                className={cls.input}
-                onChange={onChangeUsername}
-                readonly={readonly}
-            />
-            <Input
-                value={data?.avatar}
-                placeholder="Введите ссылку на аватар"
-                className={cls.input}
-                onChange={onChangeAvatar}
-                readonly={readonly}
-            />
-            <Input
-                value={data?.city}
-                placeholder="Ваш город"
-                className={cls.input}
-                onChange={onChangeCity}
-                readonly={readonly}
-            />
-            <CurrencySelect
-                className={cls.input}
-                value={data?.currency}
-                onChange={onChangeCurrency}
-                readonly={readonly}
-            />
-            <CountrySelect className={cls.input} value={data?.country} onChange={onChangeCountry} readonly={readonly} />
-        </VStack>
+        <ToggleFeatures
+            feature={'isAppRedesigned'}
+            off={<ProfileCardDeprecated {...props} />}
+            on={<ProfileCardRedesigned {...props} />}
+        />
     );
 };

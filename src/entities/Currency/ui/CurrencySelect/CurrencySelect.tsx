@@ -1,6 +1,10 @@
 import { memo, useCallback } from 'react';
+
+import { ToggleFeatures } from '@/shared/lib/features';
+import { Listbox as ListboxDeprecated } from '@/shared/ui/deprecated/Popups';
+import { Listbox } from '@/shared/ui/redesigned/Popups';
+
 import { Currency } from '../../model/types/currency';
-import { Listbox } from '@/shared/ui/deprecated/Popups';
 
 interface CurrencySelectProps {
     className?: string;
@@ -23,16 +27,22 @@ export const CurrencySelect = memo(({ className, value, onChange, readonly }: Cu
         [onChange],
     );
 
+    const props = {
+        items: options,
+        value,
+        className,
+        defaultValue: 'Укажите валюту',
+        onChange: onChangeHandler,
+        label: 'Укажите валюту',
+        readonly,
+        direction: 'top-right' as const,
+    };
+
     return (
-        <Listbox
-            items={options}
-            value={value}
-            className={className}
-            defaultValue="Укажите валюту"
-            onChange={onChangeHandler}
-            label="Укажите валюту"
-            readonly={readonly}
-            direction="top-right"
+        <ToggleFeatures
+            feature={'isAppRedesigned'}
+            off={<ListboxDeprecated {...props} />}
+            on={<Listbox {...props} />}
         />
     );
 });

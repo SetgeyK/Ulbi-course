@@ -1,6 +1,8 @@
 import { memo, useCallback } from 'react';
 
-import { Listbox } from '@/shared/ui/deprecated/Popups';
+import { ToggleFeatures } from '@/shared/lib/features';
+import { Listbox as ListboxDeprecated } from '@/shared/ui/deprecated/Popups';
+import { Listbox } from '@/shared/ui/redesigned/Popups';
 
 import { Country } from '../../model/types/country';
 
@@ -27,16 +29,22 @@ export const CountrySelect = memo(({ className, value, onChange, readonly }: Cou
         [onChange],
     );
 
+    const props = {
+        items: options,
+        value,
+        className,
+        defaultValue: 'Укажите страну',
+        onChange: onChangeHandler,
+        readonly,
+        label: 'Укажите страну',
+        direction: 'top-right' as const,
+    };
+
     return (
-        <Listbox
-            items={options}
-            value={value}
-            className={className}
-            defaultValue="Укажите страну"
-            onChange={onChangeHandler}
-            readonly={readonly}
-            label="Укажите страну"
-            direction="top-right"
+        <ToggleFeatures
+            feature={'isAppRedesigned'}
+            off={<ListboxDeprecated {...props} />}
+            on={<Listbox {...props} />}
         />
     );
 });
