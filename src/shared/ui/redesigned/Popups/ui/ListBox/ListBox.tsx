@@ -6,12 +6,14 @@ import {
 } from '@headlessui/react';
 import { Fragment, ReactNode, useMemo } from 'react';
 
+import ArrowIcon from '@/shared/assets/icons/arrow-bottom.svg';
 import { classNames } from '@/shared/lib/classNames/classNames';
 import { DropdownDirections } from '@/shared/types/ui';
 
 import cls from './ListBox.module.scss';
 import { HStack } from '../../../../redesigned/Stack/index';
 import { Button } from '../../../Button/Button';
+import { Icon } from '../../../Icon';
 import popupCls from '../../styles/popup.module.scss';
 
 export interface ListBoxItem<T extends string> {
@@ -48,7 +50,12 @@ export function Listbox<T extends string>(props: ListBoxProps<T>) {
                 disabled={readonly}
             >
                 <HListboxButton as="div" disabled={readonly} className={popupCls.trigger}>
-                    <Button variant={'filled'} disabled={readonly} className={readonly ? popupCls.disabled : ''}>
+                    <Button
+                        variant={'filled'}
+                        disabled={readonly}
+                        className={readonly ? popupCls.disabled : ''}
+                        addonRight={<Icon Svg={ArrowIcon} />}
+                    >
                         {selectedItem?.content ?? defaultValue}
                     </Button>
                 </HListboxButton>
