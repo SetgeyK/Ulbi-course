@@ -38,6 +38,12 @@
     text-align: center;
 }
 
+.bold {
+    .title, .text {
+        font-weight: 700;
+    }
+}
+
 .size_s {
     .title {
         font: var(--font-m-redesigned);
