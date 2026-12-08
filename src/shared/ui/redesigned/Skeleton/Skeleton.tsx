@@ -11,11 +11,6 @@ interface SkeletonProps {
     border?: string;
 }
 
-/**
- * Устарел, используем новые компоненты из папки redesigned
- * @deprecated
- */
-
 export const Skeleton = (props: SkeletonProps) => {
     const { className, width, height, border } = props;
 

@@ -12,9 +12,9 @@ interface AppLogoProps {
 export const AppLogo = ({ className, size = 50 }: AppLogoProps) => {
     return (
         <HStack max justify="center" className={classNames(cls.appLogoWrapper, {}, [className])}>
+            <AppSvg className={cls.appLogo} width={size} height={size} color="black" />
             <div className={cls.gradientBig}></div>
             <div className={cls.gradientSmall}></div>
-            <AppSvg className={cls.appLogo} width={size} height={size} color="black" />
         </HStack>
     );
 };
