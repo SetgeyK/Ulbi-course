@@ -1,5 +1,7 @@
 import { classNames } from '@/shared/lib/classNames/classNames';
-import { Skeleton } from '@/shared/ui/deprecated/Skeleton';
+import { ToggleFeatures } from '@/shared/lib/features';
+import { Skeleton as SkeletonDeprecated } from '@/shared/ui/deprecated/Skeleton';
+import { Skeleton as SkeletonRedesigned } from '@/shared/ui/redesigned/Skeleton';
 import { VStack } from '@/shared/ui/redesigned/Stack';
 
 import cls from './NotificationList.module.scss';
@@ -18,11 +20,24 @@ export const NotificationList = (props: NotificationListProps) => {
 
     if (isLoading) {
         return (
-            <VStack max gap="16" className={classNames(cls.notificationList, {}, [className])}>
-                <Skeleton width={'100%'} border={'8px'} height={'80px'} />
-                <Skeleton width={'100%'} border={'8px'} height={'80px'} />
-                <Skeleton width={'100%'} border={'8px'} height={'80px'} />
-            </VStack>
+            <ToggleFeatures
+                feature={'isAppRedesigned'}
+                off={
+                    <VStack max gap="16" className={classNames(cls.notificationList, {}, [className])}>
+                        <SkeletonDeprecated width={'100%'} border={'8px'} height={'80px'} />
+                        <SkeletonDeprecated width={'100%'} border={'8px'} height={'80px'} />
+                        <SkeletonDeprecated width={'100%'} border={'8px'} height={'80px'} />
+                    </VStack>
+                }
+                on={
+                    <VStack max gap="16" className={classNames(cls.notificationList, {}, [className])}>
+                        <SkeletonRedesigned width={'100%'} border={'8px'} height={'64px'} />
+                        <SkeletonRedesigned width={'100%'} border={'8px'} height={'64px'} />
+                        <SkeletonRedesigned width={'100%'} border={'8px'} height={'64px'} />
+                        <SkeletonRedesigned width={'100%'} border={'8px'} height={'64px'} />
+                    </VStack>
+                }
+            />
         );
     }
 

@@ -11,3 +11,7 @@ export function setFeaturesFlags(newFeatureFlags: FeaturesFlags) {
 export function getFeaturesFlag(flag: keyof FeaturesFlags) {
     return featuresFlags[flag];
 }
+
+export function getAllFeatureFlags() {
+    return featuresFlags;
+}
