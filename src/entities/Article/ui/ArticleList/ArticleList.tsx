@@ -1,7 +1,9 @@
 import { HTMLAttributeAnchorTarget, memo } from 'react';
 
 import { classNames } from '@/shared/lib/classNames/classNames';
+import { ToggleFeatures } from '@/shared/lib/features';
 import { Text, TextSize } from '@/shared/ui/deprecated/Text';
+import { HStack } from '@/shared/ui/redesigned/Stack';
 
 import cls from './ArticleList.module.scss';
 import { ArticleView } from '../../modal/consts/articleConsts';
@@ -35,12 +37,42 @@ export const ArticleList = memo((props: ArticleListProps) => {
     }
 
     return (
-        <div className={classNames(cls.articleList, {}, [className, cls[view]])} data-testid="ArticleList">
-            {articles.map((article) => (
-                <ArticleListItem article={article} view={view} target={target} key={article.id} className={cls.card} />
-            ))}
-            {isLoading && getSkeletons(view)}
-        </div>
+        <ToggleFeatures
+            feature={'isAppRedesigned'}
+            off={
+                <div className={classNames(cls.articleList, {}, [className, cls[view]])} data-testid="ArticleList">
+                    {articles.map((article) => (
+                        <ArticleListItem
+                            article={article}
+                            view={view}
+                            target={target}
+                            key={article.id}
+                            className={cls.card}
+                        />
+                    ))}
+                    {isLoading && getSkeletons(view)}
+                </div>
+            }
+            on={
+                <HStack
+                    className={classNames(cls.articleListRedesigned, {}, [])}
+                    wrap={'wrap'}
+                    gap="16"
+                    data-testid="ArticleList"
+                >
+                    {articles.map((article) => (
+                        <ArticleListItem
+                            article={article}
+                            view={view}
+                            target={target}
+                            key={article.id}
+                            className={cls.card}
+                        />
+                    ))}
+                    {isLoading && getSkeletons(view)}
+                </HStack>
+            }
+        />
     );
 });
 

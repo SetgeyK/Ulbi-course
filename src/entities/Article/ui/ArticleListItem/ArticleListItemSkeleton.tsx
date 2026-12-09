@@ -1,7 +1,7 @@
 import { memo } from 'react';
 
 import { classNames } from '@/shared/lib/classNames/classNames';
-import { ToggleFeatures } from '@/shared/lib/features';
+import { toggleFeatures, ToggleFeatures } from '@/shared/lib/features';
 import { Card as CardDeprecated } from '@/shared/ui/deprecated/Card';
 import { Skeleton as SkeletonDeprecated } from '@/shared/ui/deprecated/Skeleton';
 import { Card } from '@/shared/ui/redesigned/Card';
@@ -18,12 +18,18 @@ interface ArticleListItemSkeletonProps {
 export const ArticleListItemSkeleton = memo((props: ArticleListItemSkeletonProps) => {
     const { className, view } = props;
 
+    const mainClass = toggleFeatures({
+        name: 'isAppRedesigned',
+        off: () => cls.articleListItem,
+        on: () => cls.articleListItemRedesigned,
+    });
+
     if (view === ArticleView.LIST) {
         return (
             <ToggleFeatures
                 feature={'isAppRedesigned'}
                 off={
-                    <div className={classNames(cls.articleListItem, {}, [className, cls[view]])}>
+                    <div className={classNames(mainClass, {}, [className, cls[view]])}>
                         <CardDeprecated>
                             <div className={cls.header}>
                                 <SkeletonDeprecated border={'50%'} width={30} height={30} />
@@ -39,7 +45,7 @@ export const ArticleListItemSkeleton = memo((props: ArticleListItemSkeletonProps
                     </div>
                 }
                 on={
-                    <div className={classNames(cls.articleListItem, {}, [className, cls[view]])}>
+                    <div className={classNames(mainClass, {}, [className, cls[view]])}>
                         <Card>
                             <div className={cls.header}>
                                 <Skeleton border={'50%'} width={30} height={30} />
@@ -62,7 +68,7 @@ export const ArticleListItemSkeleton = memo((props: ArticleListItemSkeletonProps
         <ToggleFeatures
             feature={'isAppRedesigned'}
             off={
-                <div className={classNames(cls.articleListItem, {}, [className, cls[view]])}>
+                <div className={classNames(mainClass, {}, [className, cls[view]])}>
                     <CardDeprecated>
                         <div className={cls.imageWrapper}>
                             <SkeletonDeprecated width={200} height={200} className={cls.img} />
@@ -75,7 +81,7 @@ export const ArticleListItemSkeleton = memo((props: ArticleListItemSkeletonProps
                 </div>
             }
             on={
-                <div className={classNames(cls.articleListItem, {}, [className, cls[view]])}>
+                <div className={classNames(mainClass, {}, [className, cls[view]])}>
                     <Card>
                         <div className={cls.imageWrapper}>
                             <Skeleton width={200} height={200} className={cls.img} />

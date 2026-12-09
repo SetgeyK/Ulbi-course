@@ -105,3 +105,14 @@
         }
     }
 }
+
+.articleListItemRedesigned {
+    &.LIST {
+        width: 100%;
+    }
+
+    &.PLATE {
+        width: 240px;
+        height: 350px;
+    }
+}
