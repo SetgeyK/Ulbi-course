@@ -1,7 +1,9 @@
 import { memo } from 'react';
 
 import { classNames } from '@/shared/lib/classNames/classNames';
-import { Code } from '@/shared/ui/deprecated/Code';
+import { ToggleFeatures } from '@/shared/lib/features';
+import { Code as CodeDeprecated } from '@/shared/ui/deprecated/Code';
+import { Code } from '@/shared/ui/redesigned/Code';
 
 import cls from './ArticleCodeBlockComponent.module.scss';
 import { ArticleCodeBlock } from '../../modal/types/article';
@@ -14,7 +16,11 @@ interface ArticleCodeBlockComponentProps {
 export const ArticleCodeBlockComponent = memo(({ className, block }: ArticleCodeBlockComponentProps) => {
     return (
         <div className={classNames(cls.articleCodeBlockComponent, {}, [className])}>
-            <Code text={block.code} />
+            <ToggleFeatures
+                feature={'isAppRedesigned'}
+                off={<CodeDeprecated text={block.code} />}
+                on={<Code text={block.code} />}
+            />
         </div>
     );
 });

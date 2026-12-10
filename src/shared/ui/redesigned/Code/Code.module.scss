@@ -1,0 +1,24 @@
+.code {
+    position: relative;
+    display: flex;
+    width: 100%;
+    padding: 20px;
+    background: var(--light-bg-redesigned);
+    overflow: auto;
+    border: 1px solid var(--accent-redesigned);
+    border-radius: 16px;
+
+    button {
+        margin-left: auto;
+    }
+}
+
+.copyBtn {
+    position: absolute;
+    right: 20px;
+    top: 20px;
+}
+
+.copyIcon path {
+    stroke: var(--icon-redesigned);
+}

@@ -21,7 +21,7 @@ export const ArticleListItemRedesigned = (props: ArticleListItemProps) => {
 
     const userInfo = (
         <>
-            <Avatar size={32} src={article.user.avatar} />
+            <Avatar size={32} src={article.user.avatar} className={cls.avatar} />
             <Text text={article.user.username} bold />
         </>
     );
@@ -75,12 +75,12 @@ export const ArticleListItemRedesigned = (props: ArticleListItemProps) => {
             target={target}
             data-testid="ArticleListItem"
         >
-            <Card className={cls.card} border={'round_border'}>
+            <Card className={cls.card} border={'round_border'} padding="0">
                 <AppImage
                     className={cls.img}
                     src={article.img}
                     alt={article.title}
-                    fallback={<Skeleton width={200} height={200} />}
+                    fallback={<Skeleton width={'100%'} height={200} />}
                 />
                 <VStack className={cls.info} gap="4">
                     <Text text={article.title} className={cls.title} />

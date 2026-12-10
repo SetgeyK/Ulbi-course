@@ -1,7 +1,9 @@
 import { memo } from 'react';
 
 import { classNames } from '@/shared/lib/classNames/classNames';
-import { Text, TextAlign } from '@/shared/ui/deprecated/Text';
+import { ToggleFeatures } from '@/shared/lib/features';
+import { Text as TextDeprecated, TextAlign } from '@/shared/ui/deprecated/Text';
+import { Text } from '@/shared/ui/redesigned/Text';
 
 import cls from './ArticleImageBlockComponent.module.scss';
 import { ArticleImageBlock } from '../../modal/types/article';
@@ -15,7 +17,13 @@ export const ArticleImageBlockComponent = memo(({ className, block }: ArticleIma
     return (
         <div className={classNames(cls.articleImageBlockComponent, {}, [className])}>
             <img src={block.src || undefined} className={cls.img} alt={block.title} />
-            {block.title && <Text text={block.title} align={TextAlign.CENTER} />}
+            {block.title && (
+                <ToggleFeatures
+                    feature={'isAppRedesigned'}
+                    off={<TextDeprecated text={block.title} align={TextAlign.CENTER} />}
+                    on={<Text text={block.title} align={'center'} />}
+                />
+            )}
         </div>
     );
 });
