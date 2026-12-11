@@ -24,10 +24,18 @@
 
 .round_border {
     border-radius: 40px;
+
+    &:hover {
+        border-radius: 40px;
+    }
 }
 
 .fullWidth {
     width: 100%;
+}
+
+.fullHeight {
+    height: 100%;
 }
 
 .gap_0 {

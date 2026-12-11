@@ -13,6 +13,7 @@ interface CardProps extends HTMLAttributes<HTMLDivElement> {
     children: ReactNode;
     variant?: CardVariant;
     max?: boolean;
+    fullHeight?: boolean;
     padding?: CardPadding;
     border?: CardBorder;
 }
@@ -29,6 +30,7 @@ export const Card = ({
     children,
     variant = 'normal',
     max,
+    fullHeight,
     padding = '8',
     border = 'normal_border',
     ...otherProps
@@ -36,7 +38,7 @@ export const Card = ({
     const paddingClass = mapPaddingToClass[padding];
     return (
         <div
-            className={classNames(cls.card, { [cls.fullWidth]: max }, [
+            className={classNames(cls.card, { [cls.fullWidth]: max, [cls.fullHeight]: fullHeight }, [
                 className,
                 cls[variant],
                 cls[paddingClass],
