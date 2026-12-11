@@ -1,7 +1,9 @@
 import { Suspense } from 'react';
-import { Modal } from '@/shared/ui/deprecated/Modal';
-import { LoginFormAsync } from '../LoginForm/LoginForm.async';
+
 import { Loader } from '@/shared/ui/deprecated/Loader';
+import { Modal } from '@/shared/ui/redesigned/Modal';
+
+import { LoginFormAsync } from '../LoginForm/LoginForm.async';
 
 interface LoginModalProps {
     className?: string;

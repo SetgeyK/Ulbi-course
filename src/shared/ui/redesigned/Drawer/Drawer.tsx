@@ -2,6 +2,7 @@ import { memo, ReactNode, useCallback, useEffect } from 'react';
 
 import { classNames } from '@/shared/lib/classNames/classNames';
 import { AnimationProvider, useAnimationLibs } from '@/shared/lib/components/AnimationProvider';
+import { toggleFeatures } from '@/shared/lib/features';
 import useTheme from '@/shared/lib/hooks/useTheme/useTheme';
 
 import cls from './Drawer.module.scss';
@@ -18,10 +19,6 @@ interface DrawerProps {
 
 const height = window.innerHeight - 100;
 
-/**
- * Устарел, используем новые компоненты из папки redesigned
- * @deprecated
- */
 const DrawerContent = memo((props: DrawerProps) => {
     const { children, className, isOpen, onClose } = props;
     const { theme } = useTheme();
@@ -74,9 +71,18 @@ const DrawerContent = memo((props: DrawerProps) => {
     const overlayOpacity = y.to([0, height], [1, 0]);
 
     return (
-        <Portal>
+        <Portal element={document.getElementById('app') ?? document.body}>
             <Spring.a.div
-                className={classNames(cls.drawer, { [cls.opened]: isOpen }, [className, theme, 'app_drawer'])}
+                className={classNames(cls.drawer, { [cls.opened]: isOpen }, [
+                    className,
+                    theme,
+                    'app_drawer',
+                    toggleFeatures({
+                        name: 'isAppRedesigned',
+                        off: () => cls.drawerOld,
+                        on: () => cls.drawerNew,
+                    }),
+                ])}
                 style={{ display }}
             >
                 <Spring.a.div style={{ opacity: overlayOpacity }} className={cls.overlayWrapper}>

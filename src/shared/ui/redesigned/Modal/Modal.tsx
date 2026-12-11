@@ -1,6 +1,7 @@
 import { ReactNode } from 'react';
 
 import { classNames, Mods } from '@/shared/lib/classNames/classNames';
+import { toggleFeatures } from '@/shared/lib/features';
 import { useModal } from '@/shared/lib/hooks/useModal/useModal';
 import useTheme from '@/shared/lib/hooks/useTheme/useTheme';
 
@@ -15,11 +16,6 @@ interface ModalProps {
     onClose?: () => void;
     lazy?: boolean;
 }
-
-/**
- * Устарел, используем новые компоненты из папки redesigned
- * @deprecated
- */
 
 export const Modal = (props: ModalProps) => {
     const { className, children, isOpen, onClose, lazy } = props;
@@ -37,8 +33,18 @@ export const Modal = (props: ModalProps) => {
     }
 
     return (
-        <Portal>
-            <div className={classNames(cls.modal, mods, [className, theme])}>
+        <Portal element={document.getElementById('app') ?? document.body}>
+            <div
+                className={classNames(cls.modal, mods, [
+                    className,
+                    theme,
+                    toggleFeatures({
+                        name: 'isAppRedesigned',
+                        off: () => cls.modalOld,
+                        on: () => cls.modalNew,
+                    }),
+                ])}
+            >
                 <Overlay onClick={close} />
                 <div className={cls.content}>{children}</div>
             </div>

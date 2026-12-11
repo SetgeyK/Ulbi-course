@@ -30,13 +30,13 @@ export const App = () => {
         <ToggleFeatures
             feature="isAppRedesigned"
             on={
-                <div className={classNames('app_redesigned', {}, [theme])}>
+                <div id="app" className={classNames('app_redesigned', {}, [theme])}>
                     <MainLayout content={<AppRouter />} header={<Navbar />} sidebar={<Sidebar />} />
                     <div className="content-page"></div>
                 </div>
             }
             off={
-                <div className={classNames('app', {}, [theme])}>
+                <div id="app" className={classNames('app', {}, [theme])}>
                     <Navbar />
                     <div className="content-page">
                         <Sidebar />

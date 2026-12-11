@@ -22,7 +22,6 @@
     position: relative;
     width: 100%;
     height: calc(100vh + 100px); 
-    background: var(--bg-color);
     border-top-left-radius: 12px;
     border-top-right-radius: 12px;
     padding: 30px 20px 20px;
@@ -31,6 +30,18 @@
     touch-action: none; 
     overflow: hidden auto;
     z-index: var(--modal-z-index);
+}
+
+.drawerNew {
+    .sheet {
+        background: var(--light-bg-redesigned);
+    }
+}
+
+.drawerOld {
+    .sheet {
+        background: var(--bg-color);
+    }
 }
 
 .handle {

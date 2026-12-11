@@ -12,10 +12,21 @@
 .content {
     padding: 20px;
     border-radius: 12px;
-    background: var(--bg-color);
     transition: transform 0.3s;
     transform: scale(0.5);
     z-index: var(--modal-z-index);
+}
+
+.modalNew {
+    .content {
+        background: var(--light-bg-redesigned);
+    }
+}
+
+.modalOld {
+    .content {
+        background: var(--bg-color);
+    }
 }
 
 .opened {
