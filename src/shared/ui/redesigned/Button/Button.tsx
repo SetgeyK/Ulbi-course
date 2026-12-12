@@ -5,12 +5,14 @@ import { classNames, Mods } from '@/shared/lib/classNames/classNames';
 import cls from './Button.module.scss';
 
 export type ButtonVariant = 'clear' | 'outline' | 'filled';
+export type ButtonColor = 'normal' | 'error' | 'success';
 
 export type ButtonsSize = 'm' | 'l' | 'xl';
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
     className?: string;
     variant?: ButtonVariant;
+    color?: ButtonColor;
     square?: boolean;
     size?: ButtonsSize;
     disabled?: boolean;
@@ -25,6 +27,7 @@ export const Button = memo((props: ButtonProps) => {
         className,
         children,
         variant = 'outline',
+        color = 'normal',
         square,
         disabled,
         size = 'm',
@@ -43,7 +46,7 @@ export const Button = memo((props: ButtonProps) => {
 
     return (
         <button
-            className={classNames(cls.button, mods, [className, cls[variant], cls[size]])}
+            className={classNames(cls.button, mods, [className, cls[variant], cls[size], cls[color]])}
             disabled={disabled}
             {...otherProps}
         >

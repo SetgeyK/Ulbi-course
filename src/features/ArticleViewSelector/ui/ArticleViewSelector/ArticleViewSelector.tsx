@@ -53,7 +53,7 @@ export const ArticleViewSelector = memo((props: ArticleViewSelectorProps) => {
             on={
                 <Card
                     className={classNames(cls.ArticleViewSelectorRedesigned, {}, [className])}
-                    border={'round_border'}
+                    border="partial_border"
                 >
                     <HStack gap="4">
                         {viewsTypes.map((viewType, index) => (

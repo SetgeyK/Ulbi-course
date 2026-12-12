@@ -75,7 +75,7 @@ export const ArticleListItemRedesigned = (props: ArticleListItemProps) => {
             target={target}
             data-testid="ArticleListItem"
         >
-            <Card className={cls.card} border={'round_border'} padding="0">
+            <Card className={cls.card} border="partial_border" padding="0">
                 <AppImage
                     className={cls.img}
                     src={article.img}

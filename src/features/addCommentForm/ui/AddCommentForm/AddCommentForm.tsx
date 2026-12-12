@@ -70,7 +70,7 @@ const AddCommentForm = ({ className, onSendComment }: AddCommentFormProps) => {
                     </HStack>
                 }
                 on={
-                    <Card padding="24" border="round_border" max>
+                    <Card padding="24" border="partial_border" max>
                         <HStack
                             max
                             justify="between"

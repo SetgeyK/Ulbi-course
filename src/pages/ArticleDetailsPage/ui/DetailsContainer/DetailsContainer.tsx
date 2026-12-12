@@ -17,7 +17,7 @@ export const DetailsContainer = ({ className }: DetailsContainerProps) => {
     }
 
     return (
-        <Card className={className} padding="24" border={'round_border'} max>
+        <Card className={className} padding="24" border="partial_border" max>
             <ArticleDetails id={id} />
         </Card>
     );

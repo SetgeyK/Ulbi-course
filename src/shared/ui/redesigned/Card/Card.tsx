@@ -6,7 +6,7 @@ import cls from './Card.module.scss';
 
 export type CardVariant = 'normal' | 'outlined' | 'light';
 type CardPadding = '0' | '8' | '16' | '24';
-type CardBorder = 'round_border' | 'normal_border';
+type CardBorder = 'round_border' | 'normal_border' | 'partial_border';
 
 interface CardProps extends HTMLAttributes<HTMLDivElement> {
     className?: string;

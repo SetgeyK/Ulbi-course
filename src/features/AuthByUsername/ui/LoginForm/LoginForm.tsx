@@ -3,10 +3,15 @@ import { useSelector } from 'react-redux';
 
 import { classNames } from '@/shared/lib/classNames/classNames';
 import { DynamicModuleLoader, ReducersList } from '@/shared/lib/components/DynamicModuleLoader/DynamicModuleLoader';
+import { ToggleFeatures } from '@/shared/lib/features';
 import { useAppDispatch } from '@/shared/lib/hooks/useAppDispatch/useAppDispatch';
-import { Button, ButtonsSize, ButtonTheme } from '@/shared/ui/deprecated/Button';
-import { Input } from '@/shared/ui/deprecated/Input';
-import { Text, TextTheme } from '@/shared/ui/deprecated/Text';
+import { Button as ButtonDeprecated, ButtonsSize, ButtonTheme } from '@/shared/ui/deprecated/Button';
+import { Input as InputDeprecated } from '@/shared/ui/deprecated/Input';
+import { Text as TextDeprecated, TextTheme } from '@/shared/ui/deprecated/Text';
+import { Button } from '@/shared/ui/redesigned/Button';
+import { Input } from '@/shared/ui/redesigned/Input';
+import { VStack } from '@/shared/ui/redesigned/Stack';
+import { Text } from '@/shared/ui/redesigned/Text';
 
 import cls from './LoginForm.module.scss';
 import { getLoginError } from '../../model/selectors/getLoginError/getLoginError';
@@ -54,32 +59,59 @@ const LoginForm = memo(({ className, onSuccess }: LoginFormProps) => {
 
     return (
         <DynamicModuleLoader reducers={initialReducers} removeAfterUnmount>
-            <div className={classNames(cls.loginForm, {}, [className])}>
-                <Text title="Форма авторизации" />
-                {error && <Text text={error} theme={TextTheme.ERROR} />}
-                <Input
-                    placeholder="Введите логин"
-                    className={cls.input}
-                    autofocus
-                    value={username}
-                    onChange={onChangeUsename}
-                />
-                <Input
-                    placeholder="Введите пароль"
-                    className={cls.input}
-                    value={password}
-                    onChange={onChangePassword}
-                />
-                <Button
-                    size={ButtonsSize.M}
-                    onClick={onLoginClick}
-                    className={cls.loginBtn}
-                    theme={ButtonTheme.CLEAR}
-                    disabled={isLoading}
-                >
-                    Login
-                </Button>
-            </div>
+            <ToggleFeatures
+                feature="isAppRedesigned"
+                off={
+                    <div className={classNames(cls.loginForm, {}, [className])}>
+                        <TextDeprecated title="Форма авторизации" />
+                        {error && <TextDeprecated text={error} theme={TextTheme.ERROR} />}
+                        <InputDeprecated
+                            placeholder="Введите логин"
+                            className={cls.input}
+                            autofocus
+                            value={username}
+                            onChange={onChangeUsename}
+                        />
+                        <InputDeprecated
+                            placeholder="Введите пароль"
+                            className={cls.input}
+                            value={password}
+                            onChange={onChangePassword}
+                        />
+                        <ButtonDeprecated
+                            size={ButtonsSize.M}
+                            onClick={onLoginClick}
+                            className={cls.loginBtn}
+                            theme={ButtonTheme.CLEAR}
+                            disabled={isLoading}
+                        >
+                            Login
+                        </ButtonDeprecated>
+                    </div>
+                }
+                on={
+                    <VStack gap="16" className={classNames(cls.loginForm, {}, [className])}>
+                        <Text title="Форма авторизации" />
+                        {error && <Text text={error} variant="error" />}
+                        <Input
+                            placeholder="Введите логин"
+                            className={cls.input}
+                            autofocus
+                            value={username}
+                            onChange={onChangeUsename}
+                        />
+                        <Input
+                            placeholder="Введите пароль"
+                            className={cls.input}
+                            value={password}
+                            onChange={onChangePassword}
+                        />
+                        <Button size="m" onClick={onLoginClick} className={cls.loginBtnRedesigned} disabled={isLoading}>
+                            Войти
+                        </Button>
+                    </VStack>
+                }
+            />
         </DynamicModuleLoader>
     );
 });

@@ -66,7 +66,7 @@ export const ProfileCardRedesigned = memo((props: ProfileCardProps) => {
     } = props;
 
     return (
-        <Card className={className} max padding="24">
+        <Card border="partial_border" className={className} max padding="24">
             <VStack gap="32">
                 {data?.avatar && (
                     <HStack justify="center" max>

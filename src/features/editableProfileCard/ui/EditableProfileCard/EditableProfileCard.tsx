@@ -8,11 +8,12 @@ import { classNames } from '@/shared/lib/classNames/classNames';
 import { DynamicModuleLoader, ReducersList } from '@/shared/lib/components/DynamicModuleLoader/DynamicModuleLoader';
 import { useAppDispatch } from '@/shared/lib/hooks/useAppDispatch/useAppDispatch';
 import { useInitialEffect } from '@/shared/lib/hooks/useInitialEffect/useInitialEffect';
+import { Text, TextAlign, TextTheme } from '@/shared/ui/deprecated/Text';
 import { VStack } from '@/shared/ui/redesigned/Stack';
-import { Text, TextTheme } from '@/shared/ui/deprecated/Text';
 // eslint-disable-next-line @sj_lk/sj-plugin/layer-imports
 import { Page } from '@/widgets/Page';
 
+import cls from './EditableProfileCard.module.scss';
 import { ValidateProfileError } from '../../model/consts/consts';
 import { getProfileError } from '../../model/selectors/getProfileError/getProfileError';
 import { getProfileForm } from '../../model/selectors/getProfileForm/getProfileForm';
@@ -122,7 +123,9 @@ export const EditableProfileCard = memo((props: EditableProfileCardProps) => {
                 {validateErrors?.length &&
                     validateErrors.map((err) => (
                         <Text
+                            className={cls.textError}
                             theme={TextTheme.ERROR}
+                            align={TextAlign.CENTER}
                             text={validateErrorTranslates[err]}
                             key={err}
                             data-testid={'EditableProfileCard.Error'}

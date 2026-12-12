@@ -78,7 +78,7 @@ export const CommentCard = (props: CommentCardProps) => {
                 </VStack>
             }
             on={
-                <Card padding="24" border="round_border" max>
+                <Card padding="24" border="partial_border" max>
                     <VStack
                         max
                         gap="8"

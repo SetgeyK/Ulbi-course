@@ -167,7 +167,7 @@ export const RatingCard = (props: RatingCardProps) => {
                 </CardDeprecated>
             }
             on={
-                <Card padding="24" max border="round_border" data-testid="RatingCard">
+                <Card padding="24" max border="partial_border" data-testid="RatingCard">
                     {content}
                 </Card>
             }
