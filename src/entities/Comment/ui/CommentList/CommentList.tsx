@@ -1,8 +1,11 @@
 import { classNames } from '@/shared/lib/classNames/classNames';
-import { Text } from '@/shared/ui/deprecated/Text';
-import { CommentCard } from '../CommentCard/CommentCard';
-import { Comment } from '../../model/types/comment';
+import { ToggleFeatures } from '@/shared/lib/features';
+import { Text as TextDeprecated } from '@/shared/ui/deprecated/Text';
 import { VStack } from '@/shared/ui/redesigned/Stack';
+import { Text } from '@/shared/ui/redesigned/Text';
+
+import { Comment } from '../../model/types/comment';
+import { CommentCard } from '../CommentCard/CommentCard';
 
 interface CommentListProps {
     className?: string;
@@ -28,7 +31,11 @@ export const CommentList = (props: CommentListProps) => {
             {comments?.length ? (
                 comments.map((comment) => <CommentCard key={comment.id} isLoading={isLoading} comment={comment} />)
             ) : (
-                <Text text="Комментарии отсутствуют" />
+                <ToggleFeatures
+                    feature="isAppRedesigned"
+                    off={<TextDeprecated text="Комментарии отсутствуют" />}
+                    on={<Text text="Комментарии отсутствуют" />}
+                />
             )}
         </VStack>
     );

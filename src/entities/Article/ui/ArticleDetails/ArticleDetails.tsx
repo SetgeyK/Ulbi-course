@@ -94,16 +94,36 @@ export const ArticleDetails = memo(({ className, id }: ArticleDetailsProps) => {
 
     if (isLoading) {
         content = (
-            <>
-                <SkeletonDeprecated className={cls.avatar} width={200} height={200} border={'50%'} />
-                <SkeletonDeprecated className={cls.title} width={300} height={32} />
-                <SkeletonDeprecated className={cls.skeleton} width={600} height={24} />
-                <SkeletonDeprecated className={cls.skeleton} width="100%" height={200} />
-                <SkeletonDeprecated className={cls.skeleton} width="100%" height={200} />
-            </>
+            <ToggleFeatures
+                feature="isAppRedesigned"
+                off={
+                    <>
+                        <SkeletonDeprecated className={cls.avatar} width={200} height={200} border={'50%'} />
+                        <SkeletonDeprecated className={cls.title} width={300} height={32} />
+                        <SkeletonDeprecated className={cls.skeleton} width={600} height={24} />
+                        <SkeletonDeprecated className={cls.skeleton} width="100%" height={200} />
+                        <SkeletonDeprecated className={cls.skeleton} width="100%" height={200} />
+                    </>
+                }
+                on={
+                    <VStack gap="16" max>
+                        <Skeleton className={cls.avatar} width={200} height={200} border={'50%'} />
+                        <Skeleton className={cls.title} width={300} height={32} />
+                        <Skeleton className={cls.skeleton} width={600} height={24} />
+                        <Skeleton className={cls.skeleton} width="100%" height={200} />
+                        <Skeleton className={cls.skeleton} width="100%" height={200} />
+                    </VStack>
+                }
+            />
         );
     } else if (error) {
-        content = <TextDeprecated title="Произошла ошибка при загрузке страницы" align={TextAlign.CENTER} />;
+        content = (
+            <ToggleFeatures
+                feature="isAppRedesigned"
+                off={<TextDeprecated title="Произошла ошибка при загрузке страницы" align={TextAlign.CENTER} />}
+                on={<Text title="Произошла ошибка при загрузке страницы" align="center" />}
+            />
+        );
     } else {
         content = <ToggleFeatures feature={'isAppRedesigned'} off={<Deprecated />} on={<Redesigned />} />;
     }

@@ -4,9 +4,11 @@ import { useSelector } from 'react-redux';
 import { CommentList } from '@/entities/Comment';
 import { CommentCard } from '@/entities/Comment';
 import { AddCommentForm } from '@/features/addCommentForm';
+import { ToggleFeatures } from '@/shared/lib/features';
 import { useAppDispatch } from '@/shared/lib/hooks/useAppDispatch/useAppDispatch';
+import { Text as TextDeprecated, TextSize } from '@/shared/ui/deprecated/Text';
 import { VStack } from '@/shared/ui/redesigned/Stack';
-import { Text, TextSize } from '@/shared/ui/deprecated/Text';
+import { Text } from '@/shared/ui/redesigned/Text';
 
 import cls from './ArticleDetailsComments.module.scss';
 import { getArticleCommentsIsLoading } from '../../model/selectors/comments';
@@ -37,7 +39,11 @@ export const ArticleDetailsComments = ({ id }: ArticleDetailsCommentsProps) => {
 
     return (
         <VStack gap="16" max>
-            <Text size={TextSize.L} title="Комментарии" className={cls.commentTitle} />
+            <ToggleFeatures
+                feature="isAppRedesigned"
+                off={<TextDeprecated size={TextSize.L} title="Комментарии" className={cls.commentTitle} />}
+                on={<Text size="l" title="Комментарии" className={cls.commentTitle} />}
+            />
             <Suspense fallback={<CommentCard isLoading />}>
                 <AddCommentForm onSendComment={onSendComment} />
             </Suspense>

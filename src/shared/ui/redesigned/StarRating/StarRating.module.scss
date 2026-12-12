@@ -1,0 +1,25 @@
+.starRatingDeprecated {
+    .starIcon {
+        cursor: pointer;
+        fill: none;
+
+        &.hovered {
+            fill: var(--primary-color);
+        }
+    }  
+}
+
+.starRatingRedesigned {
+    .starIcon {
+        cursor: pointer;
+        fill: none;
+
+        &.hovered {
+            fill: var(--icon-redesigned);
+        }
+    }
+}
+
+.selected {
+    cursor: auto;
+}

@@ -2,8 +2,10 @@ import { memo } from 'react';
 
 import { ArticleList } from '@/entities/Article';
 import { classNames } from '@/shared/lib/classNames/classNames';
+import { ToggleFeatures } from '@/shared/lib/features';
+import { Text as TextDeprecated, TextSize } from '@/shared/ui/deprecated/Text';
 import { VStack } from '@/shared/ui/redesigned/Stack';
-import { Text, TextSize } from '@/shared/ui/deprecated/Text';
+import { Text } from '@/shared/ui/redesigned/Text';
 
 import { useArticleRecommendationsList } from '../../api/articleRecommendationsApi';
 
@@ -20,7 +22,11 @@ export const ArticleRecommendationsList = memo((props: ArticleRecommendationsLis
 
     return (
         <VStack gap="8" className={classNames('', {}, [className])} data-testid="ArticleRecommendationsList">
-            <Text size={TextSize.L} title="Рекомендуем" className={''} />
+            <ToggleFeatures
+                feature="isAppRedesigned"
+                off={<TextDeprecated size={TextSize.L} title="Рекомендуем" className={''} />}
+                on={<Text size="l" title="Рекомендуем" className={''} />}
+            />
             <ArticleList articles={articles} isLoading={false} target="_blank" />
         </VStack>
     );

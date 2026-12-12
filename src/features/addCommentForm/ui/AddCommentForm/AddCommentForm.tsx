@@ -3,9 +3,13 @@ import { useSelector } from 'react-redux';
 
 import { classNames } from '@/shared/lib/classNames/classNames';
 import { DynamicModuleLoader, ReducersList } from '@/shared/lib/components/DynamicModuleLoader/DynamicModuleLoader';
+import { ToggleFeatures } from '@/shared/lib/features';
 import { useAppDispatch } from '@/shared/lib/hooks/useAppDispatch/useAppDispatch';
-import { Button, ButtonTheme } from '@/shared/ui/deprecated/Button';
-import { Input } from '@/shared/ui/deprecated/Input';
+import { Button as ButtonDeprecated, ButtonTheme } from '@/shared/ui/deprecated/Button';
+import { Input as InputDeprecated } from '@/shared/ui/deprecated/Input';
+import { Button } from '@/shared/ui/redesigned/Button';
+import { Card } from '@/shared/ui/redesigned/Card';
+import { Input } from '@/shared/ui/redesigned/Input';
 import { HStack } from '@/shared/ui/redesigned/Stack';
 
 import cls from './AddCommentForm.module.scss';
@@ -40,23 +44,54 @@ const AddCommentForm = ({ className, onSendComment }: AddCommentFormProps) => {
 
     return (
         <DynamicModuleLoader reducers={reducers} removeAfterUnmount>
-            <HStack
-                max
-                justify="between"
-                className={classNames(cls.addCommentForm, {}, [className])}
-                data-testid="AddCommentForm"
-            >
-                <Input
-                    className={cls.input}
-                    placeholder="Введите текст комментария"
-                    value={text}
-                    onChange={onCommentTextChange}
-                    data-testid="AddCommentForm.Input"
-                />
-                <Button theme={ButtonTheme.OUTLINE} onClick={onSendHandler} data-testid="AddCommentForm.Button">
-                    Отправить
-                </Button>
-            </HStack>
+            <ToggleFeatures
+                feature="isAppRedesigned"
+                off={
+                    <HStack
+                        max
+                        justify="between"
+                        className={classNames(cls.addCommentForm, {}, [className])}
+                        data-testid="AddCommentForm"
+                    >
+                        <InputDeprecated
+                            className={cls.input}
+                            placeholder="Введите текст комментария"
+                            value={text}
+                            onChange={onCommentTextChange}
+                            data-testid="AddCommentForm.Input"
+                        />
+                        <ButtonDeprecated
+                            theme={ButtonTheme.OUTLINE}
+                            onClick={onSendHandler}
+                            data-testid="AddCommentForm.Button"
+                        >
+                            Отправить
+                        </ButtonDeprecated>
+                    </HStack>
+                }
+                on={
+                    <Card padding="24" border="round_border" max>
+                        <HStack
+                            max
+                            justify="between"
+                            gap="16"
+                            className={classNames(cls.addCommentFormRedesigned, {}, [className])}
+                            data-testid="AddCommentForm"
+                        >
+                            <Input
+                                className={cls.input}
+                                placeholder="Введите текст комментария"
+                                value={text}
+                                onChange={onCommentTextChange}
+                                data-testid="AddCommentForm.Input"
+                            />
+                            <Button variant="outline" onClick={onSendHandler} data-testid="AddCommentForm.Button">
+                                Отправить
+                            </Button>
+                        </HStack>
+                    </Card>
+                }
+            />
         </DynamicModuleLoader>
     );
 };
