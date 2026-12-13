@@ -12,12 +12,14 @@ import { Navbar } from '@/widgets/Navbar';
 import { PageLoader } from '@/widgets/PageLoader';
 import { Sidebar } from '@/widgets/Sidebar';
 
+import { useAppToolbar } from './lib/useAppToolbar';
 import { AppRouter } from './providers/router';
 
 export const App = () => {
     const { theme } = useTheme();
     const dispatch = useAppDispatch();
     const inited = useSelector(getUserInited);
+    const toolbar = useAppToolbar();
 
     useEffect(() => {
         dispatch(initAuthData());
@@ -42,7 +44,7 @@ export const App = () => {
             feature="isAppRedesigned"
             on={
                 <div id="app" className={classNames('app_redesigned', {}, [theme])}>
-                    <MainLayout content={<AppRouter />} header={<Navbar />} sidebar={<Sidebar />} />
+                    <MainLayout content={<AppRouter />} header={<Navbar />} sidebar={<Sidebar />} toolbar={toolbar} />
                     <div className="content-page"></div>
                 </div>
             }
