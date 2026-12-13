@@ -6,6 +6,7 @@ import { Card as CardDeprecated } from '@/shared/ui/deprecated/Card';
 import { Skeleton as SkeletonDeprecated } from '@/shared/ui/deprecated/Skeleton';
 import { Card } from '@/shared/ui/redesigned/Card';
 import { Skeleton } from '@/shared/ui/redesigned/Skeleton';
+import { VStack } from '@/shared/ui/redesigned/Stack';
 
 import cls from './ArticleListItem.module.scss';
 import { ArticleView } from '../../modal/consts/articleConsts';
@@ -82,14 +83,17 @@ export const ArticleListItemSkeleton = memo((props: ArticleListItemSkeletonProps
             }
             on={
                 <div className={classNames(mainClass, {}, [className, cls[view]])}>
-                    <Card>
-                        <div className={cls.imageWrapper}>
-                            <Skeleton width={200} height={200} className={cls.img} />
-                        </div>
-                        <div className={cls.infoWrapper}>
-                            <Skeleton width={130} height={16} />
-                        </div>
-                        <Skeleton width={150} height={16} className={cls.title} />
+                    <Card fullHeight border={'partial_border'}>
+                        <VStack justify="between" max style={{ height: '100%', paddingBottom: '10px' }}>
+                            <VStack gap="8">
+                                <Skeleton width={220} height={140} />
+                                <Skeleton width={140} height={24} />
+                            </VStack>
+                            <VStack gap="8">
+                                <Skeleton width={220} height={24} />
+                                <Skeleton width={120} height={24} />
+                            </VStack>
+                        </VStack>
                     </Card>
                 </div>
             }

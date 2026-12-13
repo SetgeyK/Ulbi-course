@@ -1228,7 +1228,7 @@
       },
       "jsonSettings": {
         "theme": "app_dark_theme",
-        "isFirstVisit": true,
+        "isFirstVisit": false,
         "settingsPageHasBeenOpen": false,
         "isArticlesPageWasOpened": true
       },
