@@ -1,6 +1,6 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 
-import { USER_LOCALSTORAGE_KEY } from '@/shared/const/localstorage';
+import { LOCAL_STORAGE_LAST_DESIGNED_KEY, USER_LOCALSTORAGE_KEY } from '@/shared/const/localstorage';
 import { setFeaturesFlags } from '@/shared/lib/features';
 import { FeaturesFlags } from '@/shared/types/featuresFlags';
 
@@ -21,6 +21,10 @@ export const userSlice = createSlice({
             state.authData = action.payload;
             setFeaturesFlags((action.payload.features as FeaturesFlags) ?? {});
             localStorage.setItem(USER_LOCALSTORAGE_KEY, JSON.stringify(action.payload.id));
+            localStorage.setItem(
+                LOCAL_STORAGE_LAST_DESIGNED_KEY,
+                JSON.stringify(action.payload.features?.isAppRedesigned ? 'new' : 'old'),
+            );
         },
         logout: (state) => {
             state.authData = undefined;
