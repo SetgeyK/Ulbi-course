@@ -56,7 +56,7 @@ export const Sidebar = memo(({ className }: SidebarProps) => {
             on={
                 <aside
                     className={classNames(cls.sidebarRedesigned, { [cls.collapsedRedesigned]: collapsed }, [className])}
-                    data-testId="sidebar"
+                    data-testid="sidebar"
                 >
                     <AppLogo size={collapsed ? 30 : 50} className={cls.appLogo} />
                     <VStack role="navigation" gap="8" className={cls.items}>

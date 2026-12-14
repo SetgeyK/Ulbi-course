@@ -73,3 +73,35 @@ npm run start:dev:vite
 
 1. Название удаляемого фича-флага
 2. Состояние (on/off)
+
+## Сущности (entities)
+
+- [Article](/src/entities/Article)
+- [Comment](/src/entities/Comment)
+- [Counter](/src/entities/Counter)
+- [Country](/src/entities/Country)
+- [Currency](/src/entities/Currency)
+- [Notification](/src/entities/Notification)
+- [Profile](/src/entities/Profile)
+- [Rating](/src/entities/Rating)
+- [User](/src/entities/User)
+
+## Фичи (features)
+
+- [addCommentForm](/src/features/addCommentForm)
+- [articleEditForm](/src/features/articleEditForm)
+- [articlePageGreeting](/src/features/articlePageGreeting)
+- [articleRating](/src/features/articleRating)
+- [articleRecommendationsList](/src/features/articleRecommendationsList)
+- [ArticleSortSelector](/src/features/ArticleSortSelector)
+- [ArticleTypeTabs](/src/features/ArticleTypeTabs)
+- [ArticleViewSelector](/src/features/ArticleViewSelector)
+- [AuthByUsername](/src/features/AuthByUsername)
+- [avatarDropdown](/src/features/avatarDropdown)
+- [editableProfileCard](/src/features/editableProfileCard)
+- [notificationButton](/src/features/notificationButton)
+- [profileRating](/src/features/profileRating)
+- [ScrollRestoration](/src/features/ScrollRestoration)
+- [scrollToTopButton](/src/features/scrollToTopButton)
+- [ThemeSwitcher](/src/features/ThemeSwitcher)
+- [uiDesignSwitcher](/src/features/uiDesignSwitcher)

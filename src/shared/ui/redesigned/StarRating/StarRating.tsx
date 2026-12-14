@@ -56,9 +56,8 @@ export const StarRating = (props: StarRatingProps) => {
         >
             {start.map((starNumber) => {
                 const commonProps = {
-                    key: starNumber,
                     Svg: StarIcon,
-                    classNames: classNames(
+                    className: classNames(
                         cls.starIcon,
                         {
                             [cls.hovered]: currentStarsCount >= starNumber,
