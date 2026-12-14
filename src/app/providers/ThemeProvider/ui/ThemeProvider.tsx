@@ -17,8 +17,8 @@ const ThemeProvider: FC<ThemeProviderProps> = ({ children, initialTheme }) => {
     const [isThemeInited, setThemeInited] = useState(false);
     const [theme, setTheme] = useState<Theme>(initialTheme || fallbackTheme);
 
-    if (!isThemeInited && defaultTheme) {
-        setTheme(defaultTheme);
+    if (!isThemeInited && initialTheme) {
+        setTheme(initialTheme);
         setThemeInited(true);
     }
 
